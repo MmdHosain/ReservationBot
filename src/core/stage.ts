@@ -12,7 +12,7 @@ export const stage = new Scenes.Stage<MyContext>([
   ...customerFeatureScenes,
   ...profileFeatureScenes,
   ...adminFeatureScenes,
-]);
+] as any);
 
 // Global interceptor for Stage: allows breaking out of ANY active scene
 stage.use(async (ctx, next) => {

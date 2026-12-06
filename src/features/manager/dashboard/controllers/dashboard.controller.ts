@@ -9,7 +9,7 @@ export const handleManagerCommand = async (ctx: MyContext) => {
   const telegramId = ctx.from?.id;
   if (!telegramId) return;
 
-  const user = await service.ensureUserAndGetInfo(telegramId);
+  const user = (await service.ensureUserAndGetInfo(telegramId)) as any;
   if (user?.onboarded_at) {
     if (user.subscription_expires_at && new Date(user.subscription_expires_at) < new Date()) {
       await ctx.reply("❌ اعتبار پنل شما به پایان رسیده است.");
@@ -25,7 +25,7 @@ export const handleManagerCommand = async (ctx: MyContext) => {
 
 export const handleEnter = async (ctx: DashboardContext) => {
   const user = await service.getUserInfo(ctx.from!.id);
-  const salonName = user?.salon_name || "مجموعه";
+  const salonName = (user as any)?.salon_name || "مجموعه";
   await view.showDashboard(ctx, salonName);
 };
 
@@ -44,7 +44,7 @@ export const handleAppointments = async (ctx: DashboardContext) => {
   const user = await service.getUserInfo(ctx.from!.id);
   if (!user) return;
   const stats = await service.getAppointmentsStats(
-    user.id,
+    Number(user.id),
     user.calendar_type as "shamsi" | "miladi"
   );
   await view.showAppointments(ctx, stats.count, stats.list);

@@ -2,6 +2,11 @@
 import { IGContext } from "./context.ts";
 import { getOrganizationByIGPageId } from "../../db/organization.repository.ts";
 import { getEventTypesByOrganization } from "../../db/event_type.repository.ts";
+import { getSchedulesByOrganization, getScheduleRules, getScheduleExceptions } from "../../db/schedule.repository.ts";
+import { getEventsByOrganization } from "../../db/event.repository.ts";
+import dayjs from "dayjs";
+import { getAvailableDaysV2, getAvailableSlotsV2 } from "../../core/utils/booking_v2.ts";
+import { createAppointmentV2 } from "../../features/customer/booking/services/booking.service.ts";
 
 /**
  * The main entry point for Instagram Webhook events.
@@ -41,8 +46,66 @@ export const handleIGEvent = async (ctx: IGContext) => {
 
     if (payload.startsWith("BOOK_SVC_")) {
       const svcId = payload.replace("BOOK_SVC_", "");
-      // Next steps would call getAvailableDaysV2 and send Quick Replies for dates.
-      await ctx.reply(`✅ Service selected: ${svcId}. Date & Time selection flow will continue here in V2.`);
+      ctx.session = { ...ctx.session, step: "select_date", serviceId: svcId } as any;
+
+      const schedules = await getSchedulesByOrganization(org.id);
+      const rules = schedules.length > 0 ? await getScheduleRules(schedules[0].id) : [];
+      const startStr = dayjs().format("YYYY-MM-DD");
+      const endStr = dayjs().add(30, "day").format("YYYY-MM-DD");
+      const exceptions = await getScheduleExceptions(org.id, startStr, endStr);
+      const days = getAvailableDaysV2(rules as any, exceptions as any, 0, false);
+
+      if (days.length === 0) {
+        await ctx.reply("Sorry, no available dates found for this service.");
+        return;
+      }
+
+      const buttons = days.slice(0, 13).map((d) => ({
+        title: d.label,
+        payload: `BOOK_DATE_${d.date}`
+      }));
+      await ctx.replyWithKeyboard("📅 Please select a date:", buttons);
+      return;
+    }
+
+    if (payload.startsWith("BOOK_DATE_")) {
+      const date = payload.replace("BOOK_DATE_", "");
+      ctx.session = { ...ctx.session, step: "select_time", date } as any;
+
+      const schedules = await getSchedulesByOrganization(org.id);
+      const rules = schedules.length > 0 ? await getScheduleRules(schedules[0].id) : [];
+      const exceptions = await getScheduleExceptions(org.id, date, date);
+      const eventTypes = await getEventTypesByOrganization(org.id);
+      const svc = eventTypes.find((et) => et.id === (ctx.session as any).serviceId);
+      const duration = svc?.duration_minutes || 30;
+      const existingEvents = await getEventsByOrganization(org.id, date, date);
+
+      const slots = getAvailableSlotsV2(date, rules as any, exceptions as any, duration, existingEvents as any, false);
+      if (slots.length === 0) {
+        await ctx.reply("Sorry, no available time slots on this date. Please choose another date.");
+        return;
+      }
+
+      const buttons = slots.slice(0, 13).map((t) => ({
+        title: t,
+        payload: `BOOK_TIME_${t}`
+      }));
+      await ctx.replyWithKeyboard(`⏰ Available times for ${date}:`, buttons);
+      return;
+    }
+
+    if (payload.startsWith("BOOK_TIME_")) {
+      const time = payload.replace("BOOK_TIME_", "");
+      const svcId = (ctx.session as any).serviceId;
+      const date = (ctx.session as any).date;
+      if (!svcId || !date) {
+        await ctx.reply("⚠️ Session expired. Please type 'hi' to start over.");
+        return;
+      }
+
+      await createAppointmentV2(org.id, svcId, Number(ctx.from.id) || 0, (ctx.from as any).name || "Instagram User", date, time);
+      ctx.session = { step: "confirmed" };
+      await ctx.reply(`✅ Your booking is confirmed for ${date} at ${time}!`);
       return;
     }
 

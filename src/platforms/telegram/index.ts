@@ -6,6 +6,7 @@ import { botHandlers } from "../../core/handlers.ts";
 import { contextMiddleware } from "../../core/middlewares/context.middleware.ts";
 import { getCoreMessages } from "../../core/messages.ts";
 import { launchTelegramBot } from "./launcher.ts";
+import { startCronJobs } from "../../core/cron.ts";
 
 export const startTelegramBot = async () => {
   if (!config.platforms.telegram.enabled) {
@@ -46,6 +47,7 @@ export const startTelegramBot = async () => {
     }
   });
 
+  startCronJobs(bot);
   launchTelegramBot(bot, token);
 
   process.once("SIGINT", () => bot.stop("SIGINT"));

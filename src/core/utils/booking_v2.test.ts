@@ -65,7 +65,9 @@ describe("booking_v2 util (Multi-Tenant Engine)", () => {
           created_at: new Date(),
           updated_at: new Date(),
           planned_start_time: new Date(`${dateStr}T10:30:00`), 
-          planned_end_time: new Date(`${dateStr}T11:00:00`)
+          planned_end_time: new Date(`${dateStr}T11:00:00`),
+          reminded_24h: false,
+          reminded_2h: false
         }
       ];
 
@@ -91,7 +93,9 @@ describe("booking_v2 util (Multi-Tenant Engine)", () => {
           created_at: new Date(),
           updated_at: new Date(),
           planned_start_time: new Date(`${dateStr}T10:00:00`), 
-          planned_end_time: new Date(`${dateStr}T10:30:00`)
+          planned_end_time: new Date(`${dateStr}T10:30:00`),
+          reminded_24h: false,
+          reminded_2h: false
         }
       ];
 

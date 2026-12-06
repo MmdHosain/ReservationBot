@@ -1,8 +1,8 @@
 import { Context, Scenes } from "telegraf";
 import { BusinessCategory } from "./dictionary.ts";
 
-export interface MyContext extends Context, Scenes.SceneContext {
-  match: any;
+export interface MyContext extends Scenes.SceneContext {
+  match?: any;
   // V2 Migration Data Extensions
   orgId?: string; 
   v2UserId?: string;

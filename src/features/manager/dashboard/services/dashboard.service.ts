@@ -20,7 +20,7 @@ export const getAppointmentsStats = async (
   userId: number,
   calendar: "shamsi" | "miladi"
 ) => {
-  const appointments = await getAppointmentsForOwner(userId);
+  const appointments = await getAppointmentsForOwner(String(userId));
   const count = appointments.length;
   let list = "";
 

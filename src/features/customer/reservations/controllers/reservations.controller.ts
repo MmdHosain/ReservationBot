@@ -14,7 +14,7 @@ export const handleEnter = async (ctx: MyContext) => {
 
 export const handleCancel = async (ctx: MyContext) => {
   if (!ctx.match) return;
-  const apptId = parseInt(ctx.match[1]);
+  const apptId = ctx.match[1];
   await service.cancelCustomerAppointment(apptId, ctx.from!.id);
   await view.showCancelSuccess(ctx);
 };

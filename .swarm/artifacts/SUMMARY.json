@@ -1,0 +1,44 @@
+{
+  "status": "NEEDS_WORK",
+  "project_dir": "C:\\Dev\\reservation_bot",
+  "team": [
+    "engineering-backend-architect",
+    "testing-reality-checker"
+  ],
+  "qa_rounds": 1,
+  "total_llm_calls": 16,
+  "total_tool_calls": 62,
+  "providers_used": {
+    "browser-aistudio": 16
+  },
+  "files_count": 121,
+  "files_sample": [
+    ".dockerignore",
+    ".env",
+    ".env.example",
+    ".gitignore",
+    "Dockerfile",
+    "LICENSE",
+    "PLAN.md",
+    "README.md",
+    "UNIT_TESTING.md",
+    "bot.ts",
+    "docker-compose.yml",
+    "package-lock.json",
+    "package.json",
+    "tsconfig.json",
+    ".github/workflows/check-ssh.yml",
+    ".github/workflows/ci.yml",
+    "docs/AGENTS.md",
+    "docs/FSD.md",
+    "docs/MARKETING_PLAN.md",
+    "docs/MIGRATION_TRACKER.md",
+    "docs/MULTI_TENANT_EXPANSION_PLAN.md",
+    "docs/PROMPTS.md",
+    "docs/README.md",
+    "docs/STRUCTURE.md",
+    "docs/TESTING.md"
+  ],
+  "messages_file": "C:\\Dev\\reservation_bot\\.swarm\\messages.jsonl",
+  "last_reality_check": "VERDICT: NEEDS WORK\n\nEmpirical Verification Summary\n\ngit status -s (exit_code=0)\n\nOnly ?? .swarm/ and ?? PLAN.md exist. Zero edits were applied to any file under src/. (In Msg #5, engineering-backend-architect emitted unexecuted <tool> text inside its handoff rather than applying changes.)\n\nnpm test (vitest run, exit_code=0)\n\n4 test files passed, 18 tests passed (session.test.ts, date.test.ts, booking.test.ts, booking_v2.test.ts).\n\nnpx tsc --noEmit (exit_code=2 — FAILED)\n\nBatch 2 TypeScript errors remain completely unresolved (verified in both tsc output and direct file reads):\n\nsrc/features/manager/dashboard/types/dashboard.types.ts, src/features/manager/dashboard/controllers/dashboard.controller.ts, src/features/manager/dashboard/services/dashboard.service.ts, src/features/manager/dashbo"
+}

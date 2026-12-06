@@ -13,7 +13,7 @@ import { createSchedule, createScheduleRule } from "../../../../db/schedule.repo
 import { UserOrgRole } from "../../../../db/types.ts";
 
 export const checkUserStatus = async (telegramId: number) => {
-  const user = await getOrCreateUser(telegramId);
+  const user = (await getOrCreateUser(telegramId)) as any;
   return { isNewUser: !user.onboarded_at, hasSalonName: !!user.salon_name, userId: user.id };
 };
 
@@ -30,7 +30,7 @@ export const createService = async (telegramId: number, name: string, duration: 
   }
 };
 
-export const registerSalon = async (userId: number, salonName: string, telegramId: number, fullName: string, draft: any) => {
+export const registerSalon = async (userId: string, salonName: string, telegramId: number, fullName: string, draft: any) => {
   // V1 Flow
   await updateSalonName(userId, salonName);
   await markUserOnboarded(userId);

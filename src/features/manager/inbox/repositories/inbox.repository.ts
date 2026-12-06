@@ -17,14 +17,14 @@ export const getUnreadMessages = async (orgId: string): Promise<InboxMessage[]> 
 
   const uniqueMap = new Map<number, any>();
   for (const row of res) {
-    if (!uniqueMap.has(row.customer.telegram_id)) {
+    if (row.customer.telegram_id != null && !uniqueMap.has(row.customer.telegram_id)) {
       uniqueMap.set(row.customer.telegram_id, row);
     }
   }
 
   return Array.from(uniqueMap.values()).map((row) => ({
     id: row.id,
-    customerTelegramId: row.customer.telegram_id,
+    customerTelegramId: row.customer.telegram_id ?? 0,
     senderName: row.sender_name || "Unknown",
     content: row.content,
     isRead: row.is_read,
@@ -46,14 +46,14 @@ export const getArchivedMessages = async (orgId: string): Promise<InboxMessage[]
 
   const uniqueMap = new Map<number, any>();
   for (const row of res) {
-    if (!uniqueMap.has(row.customer.telegram_id)) {
+    if (row.customer.telegram_id != null && !uniqueMap.has(row.customer.telegram_id)) {
       uniqueMap.set(row.customer.telegram_id, row);
     }
   }
 
   return Array.from(uniqueMap.values()).map((row) => ({
     id: row.id,
-    customerTelegramId: row.customer.telegram_id,
+    customerTelegramId: row.customer.telegram_id ?? 0,
     senderName: row.sender_name || "Unknown",
     content: row.content,
     isRead: row.is_read,
@@ -77,7 +77,7 @@ export const getMessageById = async (id: string, orgId: string): Promise<InboxMe
   if (!row) return null;
   return {
     id: row.id,
-    customerTelegramId: row.customer.telegram_id,
+    customerTelegramId: row.customer.telegram_id ?? 0,
     senderName: row.sender_name || "Unknown",
     content: row.content,
     isRead: row.is_read,
@@ -97,7 +97,7 @@ export const getConversation = async (orgId: string, customerTelegramId: string 
     
   return res.map((row) => ({
     id: row.id,
-    customerTelegramId: row.customer.telegram_id,
+    customerTelegramId: row.customer.telegram_id ?? 0,
     senderName: row.sender_name || "Unknown",
     content: row.content,
     isRead: row.is_read,

@@ -5,7 +5,7 @@ export const subscriptionGuard = async (ctx: any, next: () => Promise<void>) => 
   const telegramId = ctx.from?.id;
   if (!telegramId) return next();
 
-  const user = await getUserByTelegramId(telegramId);
+  const user = (await getUserByTelegramId(telegramId)) as any;
   if (user?.onboarded_at && user?.subscription_expires_at) {
     if (new Date(user.subscription_expires_at) < new Date()) {
       if (ctx.callbackQuery) {

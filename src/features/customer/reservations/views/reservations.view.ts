@@ -28,7 +28,7 @@ export const showReservations = async (
       typeof a.appointment_time === "string"
         ? a.appointment_time.substring(0, 5)
         : a.appointment_time;
-    const friendlyDate = formatFriendlyDate(a.appointment_date, calendar);
+    const friendlyDate = formatFriendlyDate(a.appointment_date, calendar as "shamsi" | "miladi");
 
     let msgText = `${a.service_name} - ${friendlyDate} ساعت ${timeStr}`;
     if (a.staff_name) msgText += `\nپرسنل: ${a.staff_name}`;

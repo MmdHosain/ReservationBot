@@ -6,7 +6,7 @@ import {
 } from "../../../db/user.repository.ts";
 
 export const getSalonOwner = async (userId: number) => {
-  return await getUserById(userId);
+  return await getUserById(String(userId));
 };
 
 export const processStartPayload = async (
@@ -16,7 +16,7 @@ export const processStartPayload = async (
   await getOrCreateUser(telegramId);
   const ownerId = parseInt(payload, 10);
   if (!isNaN(ownerId)) {
-    await addCustomerSalon(telegramId, ownerId);
+    await addCustomerSalon(telegramId, String(ownerId));
   }
 };
 

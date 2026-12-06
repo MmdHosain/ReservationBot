@@ -10,7 +10,7 @@ export const contextMiddleware = async (ctx: MyContext, next: () => Promise<void
       const org = await getOrganizationByTelegramId(ctx.from.id);
       if (org && org.business_category) {
         ctx.orgId = org.id;
-        ctx.businessCategory = org.business_category;
+        ctx.businessCategory = org.business_category as MyContext["businessCategory"];
       }
     } catch(e) {
       // ignore safely if db not initialized or query fails

@@ -4,7 +4,11 @@ import { Appointment, Service, V1User } from "../db/entities/v1/index.ts";
 import dayjs from "dayjs";
 import { Telegraf } from "telegraf";
 
+let cronStarted = false;
+
 export function startCronJobs(bot: Telegraf<any>) {
+  if (cronStarted) return;
+  cronStarted = true;
   const apptRepo = AppDataSource.getRepository(Appointment);
   const userRepo = AppDataSource.getRepository(V1User);
 

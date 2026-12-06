@@ -8,7 +8,7 @@ const parseIntTransformer = {
 
 @Entity("users")
 export class V1User {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("bigint", { unique: true, transformer: parseIntTransformer }) 
   telegram_id!: number;
@@ -43,7 +43,7 @@ export class V1User {
 
 @Entity("services")
 export class Service {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   user_id!: number;
@@ -63,7 +63,7 @@ export class Service {
 
 @Entity("appointments")
 export class Appointment {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   service_id!: number;
@@ -95,7 +95,7 @@ export class Appointment {
 
 @Entity("service_categories")
 export class ServiceCategory {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   user_id!: number;
@@ -109,7 +109,7 @@ export class ServiceCategory {
 
 @Entity("customer_salons")
 export class CustomerSalon {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("bigint", { transformer: parseIntTransformer }) 
   customer_telegram_id!: number;
@@ -120,7 +120,7 @@ export class CustomerSalon {
 
 @Entity("staff")
 export class Staff {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   user_id!: number;
@@ -131,7 +131,7 @@ export class Staff {
 
 @Entity("transactions")
 export class Transaction {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   user_id!: number;
@@ -160,7 +160,7 @@ export class Transaction {
 
 @Entity("inbox_messages")
 export class InboxMessage {
-  @PrimaryGeneratedColumn("int") id!: number;
+  @PrimaryGeneratedColumn() id!: number;
   
   @Column("int") 
   salon_user_id!: number;

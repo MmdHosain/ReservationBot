@@ -37,7 +37,7 @@ export const handleSelectSalon = async (ctx: MyContext) => {
 export const handleDelete = async (ctx: MyContext) => {
   if (!ctx.match) return;
   const salonUserId = parseInt(ctx.match[1]);
-  await service.removeSalon(ctx.from!.id, salonUserId);
+  await service.removeSalon(ctx.from!.id, String(salonUserId));
   await view.showDeleteSuccess(ctx, 'generic');
   await handleEnter(ctx);
 };
@@ -79,7 +79,7 @@ export const handleSendMessage = async (ctx: MyContext) => {
   (ctx.scene.session as any).salonUserIdForMsg = salonUserId;
   const salons = await service.getSalons(ctx.from!.id);
   const salon = salons.find((s: any) => s.salon_user_id === salonUserId);
-  const history = await service.getConversation(salonUserId, ctx.from!.id, 5);
+  const history = await service.getConversation(String(salonUserId), ctx.from!.id, 5);
   await view.showTypeMessage(ctx, salon?.salon_name, history, 'generic');
 };
 

@@ -65,7 +65,7 @@ export const handleApproveTx = async (ctx: AdminContext) => {
   if (!ctx.match) return;
   const txId = ctx.match[1];
   const tx = await txService.updateTransactionStatus(txId, 'approved');
-  if (tx && tx.user) {
+  if (tx && tx.user && tx.user.telegram_id) {
     await renewSubscription(tx.user.id, tx.package_days);
     await ctx.telegram.sendMessage(tx.user.telegram_id, "✅ رسید پرداختی شما تأیید و اشتراک شما فعال شد.").catch(() => {});
   }
@@ -77,7 +77,7 @@ export const handleRejectTx = async (ctx: AdminContext) => {
   if (!ctx.match) return;
   const txId = ctx.match[1];
   const tx = await txService.updateTransactionStatus(txId, 'rejected');
-  if (tx && tx.user) {
+  if (tx && tx.user && tx.user.telegram_id) {
     await ctx.telegram.sendMessage(tx.user.telegram_id, "❌ رسید پرداختی شما تأیید نشد. لطفاً مجدداً بررسی کنید.").catch(() => {});
   }
   await handlePendingReceipts(ctx);

@@ -83,7 +83,7 @@ const showDates = async (ctx: BookingContext) => {
   const rules = schedules.length > 0 ? await service.getOrgScheduleRules(schedules[0].id) : [];
   const exceptions = await service.getOrgScheduleExceptions(s.salonId);
   
-  const days = getAvailableDaysV2(rules, exceptions, page, s.isManager);
+  const days = getAvailableDaysV2(rules as any, exceptions as any, page, Boolean(s.isManager));
   await view.showDates(ctx, days, page, s.category);
 };
 
@@ -98,7 +98,7 @@ export const handleDate = async (ctx: BookingContext) => {
   const exceptions = await service.getOrgScheduleExceptions(s.salonId);
   const existingEvents = await service.getEventsForDate(s.salonId, s.date!);
   
-  const slots = getAvailableSlotsV2(s.date!, rules, exceptions, s.duration!, existingEvents, s.isManager);
+  const slots = getAvailableSlotsV2(s.date!, rules as any, exceptions as any, s.duration!, existingEvents as any, Boolean(s.isManager));
   
   if (slots.length === 0) {
     await view.showNoSlots(ctx, s.category);
@@ -111,7 +111,7 @@ export const handleTime = async (ctx: BookingContext) => {
   await ctx.answerCbQuery().catch(() => {});
   ctx.scene.session.time = ctx.match[1];
   const s = ctx.scene.session;
-  await view.showConfirm(ctx, s.serviceName!, s.date!, s.time!, s.isManager, s.targetCustomerName, s.category);
+  await view.showConfirm(ctx, s.serviceName!, s.date!, s.time!, Boolean(s.isManager), s.targetCustomerName, s.category);
 };
 
 export const handleConfirm = async (ctx: BookingContext) => {

@@ -25,7 +25,7 @@ export const handleStartCommand = async (ctx: MyContext) => {
     const ownerId = parseInt(parts[1], 10);
     const owner = await service.getSalonOwner(ownerId);
     
-    if (owner && owner.subscription_expires_at && new Date(owner.subscription_expires_at) < new Date()) {
+    if (owner && (owner as any).subscription_expires_at && new Date((owner as any).subscription_expires_at) < new Date()) {
       await ctx.reply("متأسفانه نوبت‌دهی آنلاین این مجموعه در حال حاضر غیرفعال است.");
       return;
     }
@@ -33,7 +33,7 @@ export const handleStartCommand = async (ctx: MyContext) => {
     await service.processStartPayload(telegramId, parts[1]);
     
     // V2 Context Injection
-    if (owner) {
+    if (owner && owner.telegram_id) {
        let targetCategory = 'generic';
        const org = await getOrganizationByTelegramId(owner.telegram_id);
        if (org) {

@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-06T14:56:07+00:00",
+  "phase": "completed",
+  "qa_round": 1,
+  "qa_status": "NEEDS WORK",
+  "prompt": "Fix TypeScript errors in c:\\Dev\\reservation_bot for Batch 2 ONLY (do NOT touch src/db, src/core, src/features/admin, or src/features/customer): 1) src/features/manager/dashboard/controllers/dashboard.controller.ts, src/features/manager/dashboard/services/dashboard.service.ts, src/features/manager/dashboard/views/dashboard.view.ts: add businessCategory to DashboardContext, align User properties and number vs string. 2) src/features/manager/inbox/inbox.scene.ts, src/features/manager/inbox/repositories/inbox.repository.ts: add null checks on salon and fix number | null vs string | number. 3) src/features/manager/onboarding/controllers/onboarding.controller.ts, src/features/manager/onboarding/services/onboarding.service.ts: align User properties and number vs string. 4) src/features/start/controllers/start.controller.ts, src/features/start/services/start.service.ts: align User properties, number | null, and number vs string. Read max 3-4 files per step and edit immediately.",
+  "team": [
+    "engineering-backend-architect",
+    "testing-reality-checker"
+  ],
+  "completed_phases": [],
+  "metrics": {
+    "llm_calls": 16,
+    "tool_calls": 62,
+    "providers_used": {
+      "browser-aistudio": 16
+    }
+  },
+  "updated_at": "2026-12-06T15:57:58+00:00"
+}

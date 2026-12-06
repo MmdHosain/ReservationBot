@@ -23,7 +23,8 @@ Scene.action("book_for_customer", async (ctx) => {
   await ctx.answerCbQuery().catch(() => {});
   const msg = (ctx.scene.session as any).activeInboxMsg;
   if (msg) {
-    const salon = await getUserByTelegramId(ctx.from!.id);
+    const salon = (await getUserByTelegramId(ctx.from!.id)) as any;
+    if (!salon) return;
     await ctx.scene.enter("CUSTOMER_BOOKING_WIZARD_SCENE", {
       salonId: salon.id,
       salonName: salon.salon_name,

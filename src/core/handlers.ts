@@ -60,7 +60,7 @@ botHandlers.on("successful_payment", async (ctx) => {
         
         const txRepo = AppDataSource.getRepository(Transaction);
         const tx = txRepo.create({
-          user_id: user.id,
+          user_id: Number(user.id),
           amount,
           package_days: days,
           status: 'approved',
